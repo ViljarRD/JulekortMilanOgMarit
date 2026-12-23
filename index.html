@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>God jul</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --paper: #fffdf9;
+      --ink: #22201e;
+      --muted: #6f6a63;
+      --accent: #7a2e2e;
+      --border: #e4ddd3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      padding: 1.5rem;
+    }
+
+    .cover {
+      text-align: center;
+      max-width: 380px;
+      width: 100%;
+      cursor: pointer;
+      padding: 2.5rem 1.5rem;
+      transition: opacity 0.4s ease, transform 0.3s ease;
+    }
+
+    .cover:hover {
+      transform: translateY(-2px);
+    }
+
+    .cover h1 {
+      font-size: 2.4rem;
+      font-weight: normal;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .open-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fffdf9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      padding: 0.85rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(122, 46, 46, 0.16);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .open-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .letter {
+      display: none;
+      max-width: 480px;
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 2.75rem 2rem;
+      box-shadow: 0 20px 50px rgba(34, 32, 30, 0.07);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .letter.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter .date {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .letter h2 {
+      font-size: 1.55rem;
+      font-weight: normal;
+      margin-bottom: 1.25rem;
+    }
+
+    .letter p {
+      font-size: 1.03rem;
+      line-height: 1.75;
+      color: #36332f;
+      margin-bottom: 1.15rem;
+    }
+
+    .signature {
+      margin-top: 2rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="cover" id="cover">
+    <h1>God jul</h1>
+    <button class="open-btn" id="openBtn" type="button">
+      Klikk for å åpne julekortet<br />
+      (Viktig å ikke åpne brevet før pakken!)
+    </button>
+  </div>
+
+  <main class="letter" id="letter">
+    <div class="date">Julen 2026</div>
+    <h2>Kjære Emilie,</h2>
+    <p>
+      Håper dere har en fantastisk jul i Tønsberg, her er en gave fra oss som du ikke kan benytte deg av for fullt helt enda! 
+      Du kan såklart bruke den på noen av de alkoholfrie alternativene, 
+      men vi regner med det er mest stas å spare den til du kan kjøpe noe som inneholder opp til 21% alkohol. 
+    </p>
+    <p>
+      Håper dere får en nydelig jul!
+    </p>
+    <div class="signature">God jul fra Viljar & Nora</div>
+  </main>
+
+  <script>
+    const cover = document.getElementById("cover");
+    const letter = document.getElementById("letter");
+    const btn = document.getElementById("openBtn");
+
+    function openLetter() {
+      cover.style.opacity = "0";
+      setTimeout(() => {
+        cover.style.display = "none";
+        letter.style.display = "block";
+        requestAnimationFrame(() => letter.classList.add("show"));
+      }, 380);
+    }
+
+    btn.addEventListener("click", openLetter);
+    cover.addEventListener("click", openLetter);
+  </script>
+</body>
+</html>
